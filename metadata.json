@@ -1,0 +1,6 @@
+{
+  "name": "Korea Vintage Journey",
+  "description": "Nhật ký du lịch Hàn Quốc mùa đông phong cách Antique Vintage — khám phá Seoul, Đảo Nami, Gyeongbokgung, Bukchon Hanok, Busan và ẩm thực truyền thống.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

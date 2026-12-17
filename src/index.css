@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-serif: "Lora", Georgia, serif;
+  --font-script: "Dancing Script", "Cormorant Garamond", cursive;
+
+  --color-parchment: #f4ecdc;
+  --color-parchment-deep: #e8dac0;
+  --color-parchment-edge: #d8c4a0;
+  --color-sepia-ink: #2f2015;
+  --color-sepia-muted: #5c4433;
+  --color-wood: #4e3422;
+  --color-brass: #b08844;
+  --color-burgundy: #731d2b;
+  --color-burgundy-dark: #56131f;
+}
+
+@layer base {
+  html {
+    background-color: #f4ecdc;
+    color: #2f2015;
+    font-family: var(--font-serif);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-color: #f4ecdc;
+    background-image:
+      radial-gradient(ellipse at 18% 12%, rgba(200, 169, 106, 0.14) 0%, transparent 55%),
+      radial-gradient(ellipse at 85% 38%, rgba(115, 29, 43, 0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at 30% 80%, rgba(139, 98, 57, 0.1) 0%, transparent 60%),
+      repeating-linear-gradient(
+        0deg,
+        rgba(92, 68, 51, 0.015) 0px,
+        rgba(92, 68, 51, 0.015) 1px,
+        transparent 1px,
+        transparent 4px
+      );
+    color: #2f2015;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Họa tiết giấy da cổ & viền không hoàn toàn vuông */
+.vintage-paper-card {
+  background: linear-gradient(155deg, #f9f3e6 0%, #efe3cc 58%, #e6d5b8 100%);
+  border: 1px solid rgba(92, 68, 51, 0.24);
+  box-shadow:
+    0 10px 26px -14px rgba(47, 32, 21, 0.35),
+    inset 0 0 28px rgba(176, 136, 68, 0.12);
+  border-radius: 3px 14px 4px 12px;
+}
+
+.vintage-deckle-card {
+  background: linear-gradient(165deg, #fbf6ea 0%, #f1e6d2 62%, #e5d4b7 100%);
+  border: 1px solid rgba(92, 68, 51, 0.28);
+  box-shadow:
+    3px 6px 18px -8px rgba(47, 32, 21, 0.32),
+    inset 0 0 22px rgba(139, 98, 57, 0.1);
+  border-radius: 12px 3px 15px 4px;
+}
+
+.vintage-polaroid {
+  background: #fbf7ee;
+  border: 1px solid rgba(92, 68, 51, 0.22);
+  box-shadow:
+    0 12px 24px -12px rgba(47, 32, 21, 0.42),
+    inset 0 0 14px rgba(176, 136, 68, 0.08);
+}
+
+/* Sương mờ nhẹ phủ lên khung ảnh phong cảnh */
+.vintage-mist-overlay {
+  background: linear-gradient(
+    to top,
+    rgba(244, 236, 220, 0.72) 0%,
+    rgba(244, 236, 220, 0.18) 38%,
+    rgba(47, 32, 21, 0.12) 100%
+  );
+}
+
+.vintage-photo-tone {
+  filter: sepia(0.18) contrast(0.98) saturate(0.9);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
+}
+
+.group:hover .vintage-photo-tone {
+  transform: scale(1.045);
+  filter: sepia(0.08) contrast(1.02) saturate(0.98);
+}
+
+/* Mây trắng trôi chậm ở Hero */
+@keyframes cloudDriftSlow {
+  0% {
+    transform: translateX(-4%);
+  }
+  50% {
+    transform: translateX(4%);
+  }
+  100% {
+    transform: translateX(-4%);
+  }
+}
+
+@keyframes cloudDriftReverse {
+  0% {
+    transform: translateX(3%);
+  }
+  50% {
+    transform: translateX(-3%);
+  }
+  100% {
+    transform: translateX(3%);
+  }
+}
+
+@keyframes gentleRotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-cloud-slow {
+  animation: cloudDriftSlow 22s ease-in-out infinite;
+}
+
+.animate-cloud-reverse {
+  animation: cloudDriftReverse 28s ease-in-out infinite;
+}
+
+.animate-compass-slow {
+  animation: gentleRotate 90s linear infinite;
+}
+
+/* Hiệu ứng xuất hiện nhẹ nhàng khi cuộn trang */
+.reveal-section {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-cloud-slow,
+  .animate-cloud-reverse,
+  .animate-compass-slow {
+    animation: none !important;
+  }
+  .reveal-section {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .vintage-photo-tone {
+    transition: none !important;
+  }
+}
